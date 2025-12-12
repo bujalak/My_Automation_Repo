@@ -18,8 +18,9 @@ pipeline {
 
         stage('Run Karate by Tag') {
             steps {
+                echo "Running Karate tests with tag: ${params.TAG}"
                 sh """
-                    mvn test -Dkarate.options="--tags ${TAG}"
+                    mvn test -Dkarate.options="--tags ${params.TAG}"
                 """
             }
         }
