@@ -1,10 +1,10 @@
 pipeline {
     agent any
-    
+
     parameters {
         string(name: 'TAG', defaultValue: '@playlist', description: 'Enter Karate tag')
     }
-    
+
     stages {
         stage('Checkout') {
             steps {
@@ -19,9 +19,7 @@ pipeline {
         stage('Run Karate by Tag') {
             steps {
                 echo "Running Karate tests with tag: ${params.TAG}"
-                sh """
-                    mvn test -Dkarate.options="--tags ${params.TAG}"
-                """
+                bat "mvn clean test -Dkarate.options=\"--tags ${params.TAG}\""
             }
         }
 
